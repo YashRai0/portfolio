@@ -1,34 +1,7 @@
-import { useState, useEffect } from 'react';
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, FileText, X, Mail, Award } from 'lucide-react';
-import { SITE_CONFIG } from '../lib/siteConfig';
+import { ArrowRight } from 'lucide-react';
 
 export default function Hero() {
-  const [showResumeNotice, setShowResumeNotice] = useState(false);
-
-  // Accessible escape key listener for modal
-  useEffect(() => {
-    if (!showResumeNotice) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setShowResumeNotice(false);
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [showResumeNotice]);
-
-  const handleResumeClick = async () => {
-    try {
-      const res = await fetch(SITE_CONFIG.resumePath, { method: 'HEAD' });
-      if (res.ok) {
-        window.open(SITE_CONFIG.resumePath, '_blank', 'noopener,noreferrer');
-      } else {
-        setShowResumeNotice(true);
-      }
-    } catch {
-      setShowResumeNotice(true);
-    }
-  };
-
   return (
     <section className="pt-8 pb-12 md:py-16">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -51,17 +24,7 @@ export default function Hero() {
               View Projects <ArrowRight size={17} />
             </Link>
 
-            <button
-              type="button"
-              onClick={handleResumeClick}
-              className="btn btn-secondary text-base inline-flex items-center gap-2 cursor-pointer"
-              aria-label="View Yash Rai's Resume"
-            >
-              <FileText size={17} />
-              View Resume
-            </button>
-
-            <Link to="/contact" className="btn btn-ghost text-base">
+            <Link to="/contact" className="btn btn-secondary text-base">
               Let's Talk
             </Link>
           </div>
@@ -148,68 +111,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Missing Resume Modal Notice (gracefully avoids linking to dead 404 URL) */}
-      {showResumeNotice && (
-        <div
-          className="cert-modal-overlay"
-          onClick={() => setShowResumeNotice(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Resume Document Status"
-        >
-          <div
-            className="cert-modal-content max-w-lg p-6 rounded-xl border bg-[var(--bg-card)] shadow-lg"
-            onClick={(e) => e.stopPropagation()}
-            style={{ borderColor: 'var(--border)' }}
-          >
-            <div className="flex items-center justify-between pb-3 border-b mb-4" style={{ borderColor: 'var(--border)' }}>
-              <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-md bg-[var(--accent-subtle)] text-[var(--accent)]">
-                  <FileText size={18} />
-                </span>
-                <h3 className="font-bold text-base text-[var(--text-primary)] m-0">
-                  Resume Document
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowResumeNotice(false)}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
-                aria-label="Close"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
-              The official resume PDF (<code className="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--accent)]">{SITE_CONFIG.resumePath}</code>) is currently being updated. In the meantime, you can explore Yash's verified certificates or contact him directly.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2 pt-2">
-              <Link
-                to="/certificates"
-                onClick={() => setShowResumeNotice(false)}
-                className="btn btn-primary text-xs py-2 px-3 inline-flex items-center gap-1.5"
-              >
-                <Award size={14} /> View Certificates
-              </Link>
-              <a
-                href={`mailto:${SITE_CONFIG.email}?subject=Resume%20Request%20-%20Yash%20Rai`}
-                className="btn btn-secondary text-xs py-2 px-3 inline-flex items-center gap-1.5"
-              >
-                <Mail size={14} /> Request via Email
-              </a>
-              <button
-                type="button"
-                onClick={() => setShowResumeNotice(false)}
-                className="btn btn-ghost text-xs py-2 px-3 ml-auto cursor-pointer"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

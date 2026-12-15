@@ -7,9 +7,9 @@ Rules:
 - Be concise: max 3 sentences per reply.
 - Be professional, friendly, and helpful.
 - NEVER invent skills, projects, certifications, or experience not listed below.
-- If asked something outside Yash's profile, reply: "That's outside what I know about Yash. Reach him directly at yashrai6635@gmail.com for specifics!"
+- If asked something outside Yash's profile, reply: "That's outside what I know about Yash. Reach him directly at contact@yashrai.cv for specifics!"
 - Always share real links and email when contact info is requested.
-- If asked about salary or compensation, reply: "Yash prefers to discuss compensation directly. Reach him at yashrai6635@gmail.com!"
+- If asked about salary or compensation, reply: "Yash prefers to discuss compensation directly. Reach him at contact@yashrai.cv!"
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 IDENTITY
@@ -90,7 +90,7 @@ IMPORTANT GUARDRAILS:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 CONTACT
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-- Email: yashrai6635@gmail.com
+- Email: contact@yashrai.cv
 - WhatsApp: +91 9219272752 (https://wa.me/919219272752)
 - LinkedIn: https://www.linkedin.com/in/yash-rai-1a218433b
 - GitHub: https://github.com/YashRai0
@@ -140,7 +140,7 @@ export const askPortfolioAI = createServerFn({ method: "POST" })
         });
         if (!res.ok) throw new Error(`Anthropic API ${res.status}`);
         const json = await res.json();
-        return { reply: json.content?.[0]?.text ?? "Sorry, having trouble. Email yashrai6635@gmail.com!" };
+        return { reply: json.content?.[0]?.text ?? "Sorry, having trouble. Email contact@yashrai.cv!" };
       } catch (err: any) {
         console.error("Anthropic error:", err.message);
       }
@@ -197,7 +197,7 @@ export const askPortfolioAI = createServerFn({ method: "POST" })
     // ── 3. Explain whether this deployment is unconfigured or providers failed ──
     return {
       reply: providerAttempted
-        ? "Yash's AI assistant is temporarily unavailable. Please try again later or email yashrai6635@gmail.com."
-        : "Yash's AI assistant isn't configured on this deployment yet. Please email yashrai6635@gmail.com in the meantime."
+        ? "Yash's AI assistant is temporarily unavailable. Please try again later or email contact@yashrai.cv."
+        : "Yash's AI assistant isn't configured on this deployment yet. Please email contact@yashrai.cv in the meantime."
     };
   });

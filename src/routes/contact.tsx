@@ -124,7 +124,7 @@ export function ContactPage() {
     } catch (err: any) {
       console.error('Contact submit error:', err);
       setStatus('error');
-      setFeedbackMessage('Unable to send enquiry right now. Please email directly at yashrai6635@gmail.com.');
+      setFeedbackMessage(`Unable to send enquiry right now. Please email directly at ${SITE_CONFIG.email}.`);
     }
   };
 

@@ -6,7 +6,8 @@ export const SITE_CONFIG = {
   description:
     "Yash Rai — BCA student and developer building web applications, AI-powered tools, and practical software products.",
   url: "https://yashrai.cv",
-  email: "yashrai6635@gmail.com",
+  email: "contact@yashrai.cv",
+  inboxEmail: "yashrai6635@gmail.com",
   phone: "9219272752",
   whatsapp: "https://wa.me/919219272752",
   whatsappDisplay: "+91 92192 72752",

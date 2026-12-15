@@ -72,7 +72,7 @@ async function sendResendNotification(data: ContactFormData): Promise<{ sent: bo
 
   const fromEmail =
     normalizeEnvValue(process.env.RESEND_FROM_EMAIL) ?? "Yash Rai <contact@yashrai.cv>";
-  const toEmail = normalizeEnvValue(process.env.CONTACT_TO_EMAIL) ?? SITE_CONFIG.email;
+  const toEmail = normalizeEnvValue(process.env.CONTACT_TO_EMAIL) ?? SITE_CONFIG.inboxEmail;
 
   const safeName = escapeHtml(data.name);
   const safeEmail = escapeHtml(data.email);
@@ -147,7 +147,7 @@ async function sendResendNotification(data: ContactFormData): Promise<{ sent: bo
     await postResendEmail(apiKey, {
       from: fromEmail,
       to: [data.email],
-      reply_to: toEmail,
+      reply_to: SITE_CONFIG.email,
       subject: `Re: Your enquiry (${data.projectType}) — Yash Rai`,
       html: replyHtml,
       text: replyText,

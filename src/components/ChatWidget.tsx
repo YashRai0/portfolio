@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { askPortfolioAI } from "../lib/chat";
+import { SITE_CONFIG } from "../lib/siteConfig";
 import { Bot, X, Send, Sparkles } from "lucide-react";
 
 interface Message {
@@ -47,7 +48,7 @@ export default function ChatWidget() {
     } catch {
       setMessages((prev) =>
         prev.filter((m) => m.role !== "typing").concat({
-          text: "I'm having a brief connection delay. Feel free to contact Yash directly at yashrai6635@gmail.com!",
+          text: `I'm having a brief connection delay. Feel free to contact Yash directly at ${SITE_CONFIG.email}!`,
           role: "bot",
         })
       );
