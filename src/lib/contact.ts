@@ -29,6 +29,41 @@ function escapeHtml(text: string): string {
     .replace(/'/g, "&#39;");
 }
 
+async function postResendEmail(
+  apiKey: string,
+  payload: {
+    from: string;
+    to: string[];
+    reply_to?: string;
+    subject: string;
+    html: string;
+    text: string;
+  }
+): Promise<boolean> {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => "");
+      console.error("[Resend Error]", res.status, errBody.slice(0, 200));
+      return false;
+    }
+
+    return true;
+  } catch (err: any) {
+    console.error("[Resend Error]", err?.message || err);
+    return false;
+  }
+}
+
 async function sendResendNotification(data: ContactFormData): Promise<{ sent: boolean; configured: boolean }> {
   const apiKey = normalizeEnvValue(process.env.RESEND_API_KEY);
   if (!apiKey) {
@@ -36,7 +71,7 @@ async function sendResendNotification(data: ContactFormData): Promise<{ sent: bo
   }
 
   const fromEmail =
-    normalizeEnvValue(process.env.RESEND_FROM_EMAIL) ?? "Portfolio Contact <onboarding@resend.dev>";
+    normalizeEnvValue(process.env.RESEND_FROM_EMAIL) ?? "Yash Rai <contact@yashrai.cv>";
   const toEmail = normalizeEnvValue(process.env.CONTACT_TO_EMAIL) ?? SITE_CONFIG.email;
 
   const safeName = escapeHtml(data.name);
@@ -45,7 +80,7 @@ async function sendResendNotification(data: ContactFormData): Promise<{ sent: bo
   const safeProjectType = escapeHtml(data.projectType);
   const safeMessage = escapeHtml(data.message).replace(/\n/g, "<br />");
 
-  const html = `
+  const ownerHtml = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; color: #18181b;">
       <h2 style="margin-bottom: 16px; color: #f97316;">New Portfolio Enquiry</h2>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
@@ -60,7 +95,7 @@ async function sendResendNotification(data: ContactFormData): Promise<{ sent: bo
     </div>
   `.trim();
 
-  const text = [
+  const ownerText = [
     "New Portfolio Enquiry",
     `Name: ${data.name}`,
     `Email: ${data.email}`,
@@ -71,35 +106,55 @@ async function sendResendNotification(data: ContactFormData): Promise<{ sent: bo
     data.message,
   ].join("\n");
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      signal: AbortSignal.timeout(8000),
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: data.email,
-        subject: `New Portfolio Enquiry: ${data.projectType} — ${data.name}`,
-        html,
-        text,
-      }),
+  const ownerSent = await postResendEmail(apiKey, {
+    from: fromEmail,
+    to: [toEmail],
+    reply_to: data.email,
+    subject: `New Portfolio Enquiry: ${data.projectType} — ${data.name}`,
+    html: ownerHtml,
+    text: ownerText,
+  });
+
+  if (ownerSent && data.email !== toEmail) {
+    const replyHtml = `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 580px; margin: 0 auto; color: #18181b; line-height: 1.6;">
+        <h2 style="margin-bottom: 12px; color: #f97316;">Thanks for reaching out, ${safeName}!</h2>
+        <p>I've received your message regarding <strong>${safeProjectType}</strong> and will get back to you within 24 hours.</p>
+        <div style="margin: 16px 0; padding: 14px; background: #f4f4f5; border-radius: 8px; font-size: 14px; color: #3f3f46;">
+          ${safeMessage}
+        </div>
+        <p style="font-size: 14px; color: #52525b;">
+          Best regards,<br />
+          <strong>Yash Rai</strong><br />
+          <a href="${SITE_CONFIG.url}" style="color: #f97316; text-decoration: none;">${SITE_CONFIG.url}</a>
+        </p>
+      </div>
+    `.trim();
+
+    const replyText = [
+      `Hi ${data.name},`,
+      "",
+      `Thanks for reaching out regarding ${data.projectType}. I've received your message and will reply within 24 hours.`,
+      "",
+      "Your message:",
+      data.message,
+      "",
+      "Best regards,",
+      "Yash Rai",
+      SITE_CONFIG.url,
+    ].join("\n");
+
+    await postResendEmail(apiKey, {
+      from: fromEmail,
+      to: [data.email],
+      reply_to: toEmail,
+      subject: `Re: Your enquiry (${data.projectType}) — Yash Rai`,
+      html: replyHtml,
+      text: replyText,
     });
-
-    if (!res.ok) {
-      const errBody = await res.text().catch(() => "");
-      console.error("[Resend Error]", res.status, errBody.slice(0, 200));
-      return { sent: false, configured: true };
-    }
-
-    return { sent: true, configured: true };
-  } catch (err: any) {
-    console.error("[Resend Error]", err?.message || err);
-    return { sent: false, configured: true };
   }
+
+  return { sent: ownerSent, configured: true };
 }
 
 export const submitContactForm = createServerFn({ method: "POST" })
