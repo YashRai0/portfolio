@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { normalizeEnvValue } from "./utils";
 
 const PORTFOLIO_SYSTEM_PROMPT = `You are the portfolio AI assistant for Yash Rai. You represent him to recruiters, hiring managers, engineers, and collaborators visiting his portfolio website.
 
@@ -105,15 +106,6 @@ APPROACH
 - Focused on strengthening fundamentals while shipping real software.
 - A fast learner who picks up new tools and technologies quickly.`;
 
-function normalizeApiKey(raw: string | undefined): string | undefined {
-  if (!raw) return undefined;
-  const cleaned = raw.trim().replace(/^["']|["']$/g, "");
-  if (!cleaned || cleaned === "placeholder" || cleaned.startsWith("your_")) {
-    return undefined;
-  }
-  return cleaned;
-}
-
 const GEMINI_MODELS: Array<{ model: string; thinkingLevel?: "LOW" }> = [
   { model: "gemini-3.5-flash-lite" },
   { model: "gemini-flash-lite-latest" },
@@ -123,8 +115,8 @@ const GEMINI_MODELS: Array<{ model: string; thinkingLevel?: "LOW" }> = [
 export const askPortfolioAI = createServerFn({ method: "POST" })
   .validator((d: { question: string }) => d)
   .handler(async ({ data }) => {
-    const anthropicApiKey = normalizeApiKey(process.env.ANTHROPIC_API_KEY);
-    const geminiApiKey = normalizeApiKey(process.env.GEMINI_API_KEY);
+    const anthropicApiKey = normalizeEnvValue(process.env.ANTHROPIC_API_KEY);
+    const geminiApiKey = normalizeEnvValue(process.env.GEMINI_API_KEY);
     let providerAttempted = false;
 
     // ── 1. ANTHROPIC CLAUDE (PRIMARY) ──
