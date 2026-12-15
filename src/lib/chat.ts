@@ -105,14 +105,27 @@ APPROACH
 - Focused on strengthening fundamentals while shipping real software.
 - A fast learner who picks up new tools and technologies quickly.`;
 
+function normalizeApiKey(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  const cleaned = raw.trim().replace(/^["']|["']$/g, "");
+  if (!cleaned || cleaned === "placeholder" || cleaned.startsWith("your_")) {
+    return undefined;
+  }
+  return cleaned;
+}
+
+const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash"] as const;
+
 export const askPortfolioAI = createServerFn({ method: "POST" })
   .validator((d: { question: string }) => d)
   .handler(async ({ data }) => {
-    const anthropicApiKey = process.env.ANTHROPIC_API_KEY;
-    const geminiApiKey = process.env.GEMINI_API_KEY;
+    const anthropicApiKey = normalizeApiKey(process.env.ANTHROPIC_API_KEY);
+    const geminiApiKey = normalizeApiKey(process.env.GEMINI_API_KEY);
+    let providerAttempted = false;
 
     // ── 1. ANTHROPIC CLAUDE (PRIMARY) ──
-    if (anthropicApiKey && anthropicApiKey !== "placeholder") {
+    if (anthropicApiKey) {
+      providerAttempted = true;
       try {
         const res = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST",
@@ -137,29 +150,41 @@ export const askPortfolioAI = createServerFn({ method: "POST" })
     }
 
     // ── 2. GEMINI FALLBACK ──
-    if (geminiApiKey && geminiApiKey !== "placeholder") {
-      try {
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiApiKey}`,
-          {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: data.question }] }],
-              systemInstruction: { parts: [{ text: PORTFOLIO_SYSTEM_PROMPT }] },
-            }),
+    if (geminiApiKey) {
+      providerAttempted = true;
+      for (const model of GEMINI_MODELS) {
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+            {
+              method: "POST",
+              headers: {
+                "content-type": "application/json",
+                "x-goog-api-key": geminiApiKey,
+              },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: data.question }] }],
+                systemInstruction: { parts: [{ text: PORTFOLIO_SYSTEM_PROMPT }] },
+              }),
+            }
+          );
+          if (!res.ok) {
+            const errText = await res.text().catch(() => "");
+            throw new Error(`Gemini ${model} API ${res.status}${errText ? `: ${errText.slice(0, 200)}` : ""}`);
           }
-        );
-        if (!res.ok) throw new Error(`Gemini API ${res.status}`);
-        const json = await res.json();
-        return { reply: json.candidates?.[0]?.content?.parts?.[0]?.text ?? "Sorry, having trouble. Email yashrai6635@gmail.com!" };
-      } catch (err: any) {
-        console.error("Gemini error:", err.message);
+          const json = await res.json();
+          const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return { reply: text };
+        } catch (err: any) {
+          console.error("Gemini error:", err.message);
+        }
       }
     }
 
-    // ── 3. NO KEYS — informative fallback ──
+    // ── 3. Explain whether this deployment is unconfigured or providers failed ──
     return {
-      reply: "Hi! I'm Yash's AI assistant. To activate me, set ANTHROPIC_API_KEY or GEMINI_API_KEY in your environment variables. For now, reach Yash at yashrai6635@gmail.com!"
+      reply: providerAttempted
+        ? "Yash's AI assistant is temporarily unavailable. Please try again later or email yashrai6635@gmail.com."
+        : "Yash's AI assistant isn't configured on this deployment yet. Please email yashrai6635@gmail.com in the meantime."
     };
   });
