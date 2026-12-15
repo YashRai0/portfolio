@@ -114,7 +114,11 @@ function normalizeApiKey(raw: string | undefined): string | undefined {
   return cleaned;
 }
 
-const GEMINI_MODELS = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash"] as const;
+const GEMINI_MODELS: Array<{ model: string; thinkingLevel?: "LOW" }> = [
+  { model: "gemini-3.5-flash-lite" },
+  { model: "gemini-flash-lite-latest" },
+  { model: "gemini-3.8-flash", thinkingLevel: "LOW" },
+];
 
 export const askPortfolioAI = createServerFn({ method: "POST" })
   .validator((d: { question: string }) => d)
@@ -129,6 +133,7 @@ export const askPortfolioAI = createServerFn({ method: "POST" })
       try {
         const res = await fetch("https://api.anthropic.com/v1/messages", {
           method: "POST",
+          signal: AbortSignal.timeout(8000),
           headers: {
             "content-type": "application/json",
             "x-api-key": anthropicApiKey,
@@ -152,12 +157,20 @@ export const askPortfolioAI = createServerFn({ method: "POST" })
     // ── 2. GEMINI FALLBACK ──
     if (geminiApiKey) {
       providerAttempted = true;
-      for (const model of GEMINI_MODELS) {
+      for (const { model, thinkingLevel } of GEMINI_MODELS) {
         try {
+          const generationConfig: Record<string, unknown> = {
+            maxOutputTokens: 300,
+            temperature: 0.4,
+          };
+          if (thinkingLevel) {
+            generationConfig.thinkingConfig = { thinkingLevel };
+          }
           const res = await fetch(
             `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
             {
               method: "POST",
+              signal: AbortSignal.timeout(6000),
               headers: {
                 "content-type": "application/json",
                 "x-goog-api-key": geminiApiKey,
@@ -165,6 +178,7 @@ export const askPortfolioAI = createServerFn({ method: "POST" })
               body: JSON.stringify({
                 contents: [{ parts: [{ text: data.question }] }],
                 systemInstruction: { parts: [{ text: PORTFOLIO_SYSTEM_PROMPT }] },
+                generationConfig,
               }),
             }
           );
@@ -173,7 +187,14 @@ export const askPortfolioAI = createServerFn({ method: "POST" })
             throw new Error(`Gemini ${model} API ${res.status}${errText ? `: ${errText.slice(0, 200)}` : ""}`);
           }
           const json = await res.json();
-          const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
+          const parts = json.candidates?.[0]?.content?.parts;
+          const text = Array.isArray(parts)
+            ? parts
+                .filter((p: { thought?: boolean; text?: unknown }) => !p.thought && typeof p.text === "string")
+                .map((p: { text: string }) => p.text)
+                .join("")
+                .trim()
+            : "";
           if (text) return { reply: text };
         } catch (err: any) {
           console.error("Gemini error:", err.message);
