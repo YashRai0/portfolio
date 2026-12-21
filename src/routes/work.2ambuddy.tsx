@@ -14,10 +14,10 @@ export const Route = createFileRoute('/work/2ambuddy')({
         content:
           'Case study of 2ambuddy (Prepnexia): an AI-powered study assistant built by Yash Rai using a RAG pipeline, Groq API (LLaMA-3), and document-grounded Q&A.',
       },
-      { name: 'robots', content: 'index, follow' },
+      { name: 'robots', content: 'noindex, follow' },
       // Open Graph
       { property: 'og:type', content: 'article' },
-      { property: 'og:url', content: `${SITE_CONFIG.url}/work/2ambuddy` },
+      { property: 'og:url', content: `${SITE_CONFIG.url}/work/prepnexia` },
       { property: 'og:title', content: '2ambuddy (Prepnexia) | AI Study Assistant Case Study' },
       {
         property: 'og:description',
@@ -46,7 +46,7 @@ export const Route = createFileRoute('/work/2ambuddy')({
           getBreadcrumbSchema([
             { name: 'Home', url: SITE_CONFIG.url },
             { name: 'Work', url: `${SITE_CONFIG.url}/work` },
-            { name: '2ambuddy', url: `${SITE_CONFIG.url}/work/2ambuddy` },
+            { name: 'Prepnexia (2ambuddy)', url: `${SITE_CONFIG.url}/work/prepnexia` },
           ])
         ),
       },

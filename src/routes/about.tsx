@@ -2,43 +2,39 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { SITE_CONFIG } from '../lib/siteConfig';
 import { ArrowRight, GraduationCap, Code2, Sparkles, Compass } from 'lucide-react';
 
-import { getBreadcrumbSchema } from '../lib/structured-data';
+import { getBreadcrumbSchema, getProfilePageSchema } from '../lib/structured-data';
+
+const ABOUT_TITLE = 'About Yash Rai | Full-Stack Developer & BCA Student';
+const ABOUT_DESCRIPTION =
+  'About Yash Rai — BCA student at United Institute of Management, Prayagraj, building React, Node.js, Python, and RAG AI apps like Prepnexia and ResumeAI4u.';
 
 export const Route = createFileRoute('/about')({
   head: () => ({
     meta: [
-      { title: 'About Yash Rai | Developer Profile' },
-      {
-        name: 'description',
-        content:
-          'Learn about Yash Rai, BCA student and developer focused on modern web engineering, AI integrations, clean code, and practical software solutions.',
-      },
+      { title: ABOUT_TITLE },
+      { name: 'description', content: ABOUT_DESCRIPTION },
       { name: 'robots', content: 'index, follow' },
       // Open Graph
       { property: 'og:type', content: 'profile' },
       { property: 'og:url', content: `${SITE_CONFIG.url}/about` },
-      { property: 'og:title', content: 'About Yash Rai | Developer Profile' },
-      {
-        property: 'og:description',
-        content:
-          'Learn about Yash Rai, BCA student and developer focused on modern web engineering, AI integrations, clean code, and practical software solutions.',
-      },
+      { property: 'og:title', content: ABOUT_TITLE },
+      { property: 'og:description', content: ABOUT_DESCRIPTION },
       { property: 'og:image', content: `${SITE_CONFIG.url}/og-image.png` },
       { property: 'og:site_name', content: `${SITE_CONFIG.name} Portfolio` },
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'About Yash Rai | Developer Profile' },
-      {
-        name: 'twitter:description',
-        content:
-          'Learn about Yash Rai, BCA student and developer focused on modern web engineering, AI integrations, clean code, and practical software solutions.',
-      },
+      { name: 'twitter:title', content: ABOUT_TITLE },
+      { name: 'twitter:description', content: ABOUT_DESCRIPTION },
       { name: 'twitter:image', content: `${SITE_CONFIG.url}/og-image.png` },
     ],
     links: [
       { rel: 'canonical', href: `${SITE_CONFIG.url}/about` },
     ],
     scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify(getProfilePageSchema()),
+      },
       {
         type: 'application/ld+json',
         children: JSON.stringify(
@@ -90,7 +86,7 @@ export function AboutPage() {
               I leverage modern AI tools to accelerate development workflows, prototype rapidly, and solve edge cases. However, I believe true software quality rests on understanding core computing fundamentals — data structures, database isolation, networking, and system design.
             </p>
             <p>
-              Whether engineering an ATS compatibility analyzer like <span className="text-[var(--text-primary)] font-medium">ResumeAI4u</span> or an intelligent PDF study assistant like <span className="text-[var(--text-primary)] font-medium">2ambuddy</span>, my focus is always on usability, reliability, and clean code.
+              Whether engineering an ATS compatibility analyzer like <Link to="/work/resumeai4u" className="text-[var(--text-primary)] font-medium underline decoration-[var(--accent)]/60 hover:text-[var(--accent)]">ResumeAI4u</Link> or an intelligent PDF study assistant like <Link to="/work/prepnexia" className="text-[var(--text-primary)] font-medium underline decoration-[var(--accent)]/60 hover:text-[var(--accent)]">Prepnexia (2ambuddy)</Link>, my focus is always on usability, reliability, and <Link to="/skills" className="text-[var(--text-primary)] font-medium underline decoration-[var(--accent)]/60 hover:text-[var(--accent)]">clean full-stack engineering</Link>.
             </p>
           </div>
         </div>
@@ -104,7 +100,7 @@ export function AboutPage() {
               </span>
               <div>
                 <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold">Academic Foundation</span>
-                <h3 className="text-xl font-bold text-[var(--text-primary)]">{SITE_CONFIG.education.degree}</h3>
+                <h2 className="text-xl font-bold text-[var(--text-primary)]">{SITE_CONFIG.education.degree}</h2>
               </div>
             </div>
 
@@ -130,7 +126,7 @@ export function AboutPage() {
           <div className="bg-[var(--bg-card)] border p-8 rounded-2xl flex flex-col justify-between" style={{ borderColor: 'var(--border)' }}>
             <div>
               <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold block mb-2">Professional Goals</span>
-              <h3 className="text-xl font-bold text-[var(--text-primary)] mb-4">Open to Opportunities</h3>
+              <h2 className="text-xl font-bold text-[var(--text-primary)] mb-4">Open to Opportunities</h2>
               <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-6">
                 Actively seeking Software Engineering Internships and Full-Stack Development roles where I can contribute to production systems and continue growing alongside experienced teams.
               </p>

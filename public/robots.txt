@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/*
 
-Sitemap: https://yashrai.cv/sitemap.xml
+Sitemap: https://www.yashrai.cv/sitemap.xml

@@ -6,9 +6,11 @@ import { GithubIcon } from './SocialIcons';
 interface Props {
   project: Project;
   priority?: boolean;
+  headingLevel?: 'h2' | 'h3';
 }
 
-export default function ProjectCard({ project, priority = false }: Props) {
+export default function ProjectCard({ project, priority = false, headingLevel = 'h3' }: Props) {
+  const Heading = headingLevel;
   const hasLive = !!project.liveUrl && project.liveUrl !== '';
   const hasGithub = !!project.githubUrl && project.githubUrl !== '';
 
@@ -30,7 +32,7 @@ export default function ProjectCard({ project, priority = false }: Props) {
       {/* Card Content */}
       <div className="project-card-body">
         <span className="project-card-cat">{project.category}</span>
-        <h3 className="project-card-title">{project.title}</h3>
+        <Heading className="project-card-title">{project.title}</Heading>
         <p className="project-card-desc">{project.description}</p>
 
         {/* Tech tags */}

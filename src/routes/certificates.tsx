@@ -6,35 +6,27 @@ import CertificateCard from '../components/CertificateCard';
 import CertificateViewer from '../components/CertificateViewer';
 import { getBreadcrumbSchema } from '../lib/structured-data';
 
+const CERTS_TITLE = 'Certificates — Anthropic Claude 101 & NETCAMP | Yash Rai';
+const CERTS_DESCRIPTION =
+  'Verified credentials earned by Yash Rai: Anthropic Claude 101 certification, NETCAMP summer internship & Android/Networking training, and UIM BCA coursework.';
+
 export const Route = createFileRoute('/certificates')({
   head: () => ({
     meta: [
-      { title: 'Certificates & Achievements | Yash Rai' },
-      {
-        name: 'description',
-        content:
-          'Verified certificates and credentials earned by Yash Rai across AI certifications, industry training, internships, and university coursework.',
-      },
+      { title: CERTS_TITLE },
+      { name: 'description', content: CERTS_DESCRIPTION },
       { name: 'robots', content: 'index, follow' },
       // Open Graph
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: `${SITE_CONFIG.url}/certificates` },
-      { property: 'og:title', content: 'Certificates & Achievements | Yash Rai' },
-      {
-        property: 'og:description',
-        content:
-          'Verified certificates and credentials earned by Yash Rai across AI certifications, industry training, internships, and university coursework.',
-      },
+      { property: 'og:title', content: CERTS_TITLE },
+      { property: 'og:description', content: CERTS_DESCRIPTION },
       { property: 'og:image', content: `${SITE_CONFIG.url}/og-image.png` },
       { property: 'og:site_name', content: `${SITE_CONFIG.name} Portfolio` },
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Certificates & Achievements | Yash Rai' },
-      {
-        name: 'twitter:description',
-        content:
-          'Verified certificates and credentials earned by Yash Rai across AI certifications, industry training, internships, and university coursework.',
-      },
+      { name: 'twitter:title', content: CERTS_TITLE },
+      { name: 'twitter:description', content: CERTS_DESCRIPTION },
       { name: 'twitter:image', content: `${SITE_CONFIG.url}/og-image.png` },
     ],
     links: [
@@ -100,6 +92,7 @@ export function CertificatesPage() {
         </div>
 
         {/* Credentials Grid */}
+        <h2 className="sr-only">Credential Gallery</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCredentials.map((cred) => (
             <CertificateCard

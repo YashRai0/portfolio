@@ -6,35 +6,27 @@ import { Mail, MapPin, Calendar, Send, CheckCircle2, AlertCircle, Loader2, Arrow
 import { GithubIcon, LinkedinIcon, XIcon, InstagramIcon, WhatsAppIcon } from '../components/SocialIcons';
 import { getBreadcrumbSchema } from '../lib/structured-data';
 
+const CONTACT_TITLE = 'Contact Yash Rai | Hire for Full-Stack & AI Projects';
+const CONTACT_DESCRIPTION =
+  'Contact Yash Rai (contact@yashrai.cv) for software engineering internships, freelance React & Node.js web apps, Python automation, and AI integrations.';
+
 export const Route = createFileRoute('/contact')({
   head: () => ({
     meta: [
-      { title: 'Contact Yash Rai | Project Enquiries' },
-      {
-        name: 'description',
-        content:
-          'Contact Yash Rai for software development projects, internships, collaborations, and AI-powered web applications.',
-      },
+      { title: CONTACT_TITLE },
+      { name: 'description', content: CONTACT_DESCRIPTION },
       { name: 'robots', content: 'index, follow' },
       // Open Graph
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: `${SITE_CONFIG.url}/contact` },
-      { property: 'og:title', content: 'Contact Yash Rai | Project Enquiries' },
-      {
-        property: 'og:description',
-        content:
-          'Contact Yash Rai for software development projects, internships, collaborations, and AI-powered web applications.',
-      },
+      { property: 'og:title', content: CONTACT_TITLE },
+      { property: 'og:description', content: CONTACT_DESCRIPTION },
       { property: 'og:image', content: `${SITE_CONFIG.url}/og-image.png` },
       { property: 'og:site_name', content: `${SITE_CONFIG.name} Portfolio` },
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Contact Yash Rai | Project Enquiries' },
-      {
-        name: 'twitter:description',
-        content:
-          'Contact Yash Rai for software development projects, internships, collaborations, and AI-powered web applications.',
-      },
+      { name: 'twitter:title', content: CONTACT_TITLE },
+      { name: 'twitter:description', content: CONTACT_DESCRIPTION },
       { name: 'twitter:image', content: `${SITE_CONFIG.url}/og-image.png` },
     ],
     links: [
@@ -143,6 +135,7 @@ export function ContactPage() {
         </div>
 
         {/* Two-Column Grid */}
+        <h2 className="sr-only">Direct Contact Channels &amp; Enquiry Form</h2>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Direct Contact Info & Socials */}
           <div className="lg:col-span-5 space-y-6">

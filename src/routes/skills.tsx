@@ -15,35 +15,27 @@ import {
 
 import { getBreadcrumbSchema } from '../lib/structured-data';
 
+const SKILLS_TITLE = 'Technical Skills — Python, React, Node.js & AI | Yash Rai';
+const SKILLS_DESCRIPTION =
+  'Verified technical skills of Yash Rai: Python, C, C++, Java, PHP, React, TypeScript, Node.js, RAG AI pipelines, data analysis, and CS fundamentals.';
+
 export const Route = createFileRoute('/skills')({
   head: () => ({
     meta: [
-      { title: 'Technical Skills | Yash Rai' },
-      {
-        name: 'description',
-        content:
-          'Evidence-based technical skills of Yash Rai: Programming Languages (C, C++, Python, Java, PHP), CS Fundamentals, Data Analysis, React, TypeScript, Node.js, and AI development.',
-      },
+      { title: SKILLS_TITLE },
+      { name: 'description', content: SKILLS_DESCRIPTION },
       { name: 'robots', content: 'index, follow' },
       // Open Graph
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: `${SITE_CONFIG.url}/skills` },
-      { property: 'og:title', content: 'Technical Skills | Yash Rai' },
-      {
-        property: 'og:description',
-        content:
-          'Evidence-based technical skills of Yash Rai: Programming Languages, CS Fundamentals, Data Analysis, Full-Stack Web Development, and AI Applications.',
-      },
+      { property: 'og:title', content: SKILLS_TITLE },
+      { property: 'og:description', content: SKILLS_DESCRIPTION },
       { property: 'og:image', content: `${SITE_CONFIG.url}/og-image.png` },
       { property: 'og:site_name', content: `${SITE_CONFIG.name} Portfolio` },
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Technical Skills | Yash Rai' },
-      {
-        name: 'twitter:description',
-        content:
-          'Evidence-based technical skills of Yash Rai: Programming Languages, CS Fundamentals, Data Analysis, Full-Stack Web Development, and AI Applications.',
-      },
+      { name: 'twitter:title', content: SKILLS_TITLE },
+      { name: 'twitter:description', content: SKILLS_DESCRIPTION },
       { name: 'twitter:image', content: `${SITE_CONFIG.url}/og-image.png` },
     ],
     links: [
@@ -206,9 +198,9 @@ export function SkillsPage() {
                     <span className="p-2 rounded-lg bg-[var(--accent-subtle)] text-[var(--accent)]">
                       <Icon size={20} />
                     </span>
-                    <h3 className="text-xl font-bold text-[var(--text-primary)] mb-0">
+                    <h2 className="text-xl font-bold text-[var(--text-primary)] mb-0">
                       {cat.category}
-                    </h3>
+                    </h2>
                   </div>
                   <p className="text-xs text-[var(--text-muted)] mb-5">
                     {cat.description}
@@ -237,9 +229,9 @@ export function SkillsPage() {
 
         {/* Note on Authenticity */}
         <div className="mt-16 p-6 rounded-xl border bg-[var(--bg-card)] max-w-2xl" style={{ borderColor: 'var(--border)' }}>
-          <h4 className="font-bold text-sm text-[var(--text-primary)] uppercase tracking-wider mb-2 font-mono">
+          <h2 className="font-bold text-sm text-[var(--text-primary)] uppercase tracking-wider mb-2 font-mono">
             // Verified Knowledge Only
-          </h4>
+          </h2>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed m-0">
             I do not list arbitrary skill percentages or claim mastery over technologies I haven't implemented in code. Each technology listed above is directly tied to my production applications, academic coursework, or hands-on technical training.
           </p>

@@ -96,7 +96,7 @@ CONTACT
 - GitHub: https://github.com/YashRai0
 - X (Twitter): @yashrai4u (https://x.com/yashrai4u)
 - Instagram: @yashrai.dev (https://instagram.com/yashrai.dev)
-- Portfolio: https://yashrai.cv
+- Portfolio: https://www.yashrai.cv
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 APPROACH

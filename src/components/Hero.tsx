@@ -8,7 +8,7 @@ export default function Hero() {
         {/* Left Column: Headline, Intro, Actions */}
         <div className="lg:col-span-7 flex flex-col justify-center">
           <div className="section-label mb-3">
-            FULL-STACK · AI · PRODUCT ENGINEERING
+            YASH RAI · FULL-STACK &amp; AI DEVELOPER
           </div>
 
           <h1 className="section-title text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] mb-6">
@@ -16,7 +16,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-lg md:text-xl text-[var(--text-secondary)] leading-relaxed mb-8 max-w-xl">
-            I'm Yash Rai, a BCA student and developer building web applications, AI-powered tools, and practical software products.
+            I'm Yash Rai — a BCA student and developer building React, Node.js, Python, and AI-powered software applications in Prayagraj, India.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">

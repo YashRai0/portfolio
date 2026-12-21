@@ -2,43 +2,54 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { SITE_CONFIG } from '../lib/siteConfig';
 import { ArrowLeft, ArrowRight, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
-import { getBreadcrumbSchema } from '../lib/structured-data';
+import { getBreadcrumbSchema, getSoftwareApplicationSchema } from '../lib/structured-data';
+
+const PREPNEXIA_TITLE = 'Prepnexia (2ambuddy) — RAG AI Study Assistant | Yash Rai';
+const PREPNEXIA_DESCRIPTION =
+  'Case study of Prepnexia (2ambuddy): a RAG-powered AI study assistant built by Yash Rai with React, Node.js, MongoDB, and Groq API for PDF Q&A and flashcards.';
 
 export const Route = createFileRoute('/work/prepnexia')({
   head: () => ({
     meta: [
-      { title: 'Prepnexia | AI Study Assistant Case Study' },
-      {
-        name: 'description',
-        content:
-          'Case study of Prepnexia (2ambuddy): an AI-powered study assistant built with RAG pipelines, Groq API, PDF text chunking, and document-grounded Q&A.',
-      },
+      { title: PREPNEXIA_TITLE },
+      { name: 'description', content: PREPNEXIA_DESCRIPTION },
       { name: 'robots', content: 'index, follow' },
       // Open Graph
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_CONFIG.url}/work/prepnexia` },
-      { property: 'og:title', content: 'Prepnexia | AI Study Assistant Case Study' },
-      {
-        property: 'og:description',
-        content:
-          'Case study of Prepnexia (2ambuddy): an AI-powered study assistant built with RAG pipelines, Groq API, PDF text chunking, and document-grounded Q&A.',
-      },
+      { property: 'og:title', content: PREPNEXIA_TITLE },
+      { property: 'og:description', content: PREPNEXIA_DESCRIPTION },
       { property: 'og:image', content: `${SITE_CONFIG.url}/og-image.png` },
       { property: 'og:site_name', content: `${SITE_CONFIG.name} Portfolio` },
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Prepnexia | AI Study Assistant Case Study' },
-      {
-        name: 'twitter:description',
-        content:
-          'Case study of Prepnexia (2ambuddy): an AI-powered study assistant built with RAG pipelines, Groq API, PDF text chunking, and document-grounded Q&A.',
-      },
+      { name: 'twitter:title', content: PREPNEXIA_TITLE },
+      { name: 'twitter:description', content: PREPNEXIA_DESCRIPTION },
       { name: 'twitter:image', content: `${SITE_CONFIG.url}/og-image.png` },
     ],
     links: [
       { rel: 'canonical', href: `${SITE_CONFIG.url}/work/prepnexia` },
     ],
     scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify(
+          getSoftwareApplicationSchema({
+            name: 'Prepnexia (2ambuddy)',
+            url: `${SITE_CONFIG.url}/work/prepnexia`,
+            applicationUrl: 'https://2ambuddy.vercel.app',
+            codeRepository: SITE_CONFIG.github,
+            description: PREPNEXIA_DESCRIPTION,
+            category: 'EducationalApplication',
+            featureList: [
+              'Document-grounded Q&A over uploaded PDFs',
+              'RAG vector chunking pipeline',
+              'Chapter summaries and smart flashcards',
+              'Practice quiz generation via Groq API',
+            ],
+          })
+        ),
+      },
       {
         type: 'application/ld+json',
         children: JSON.stringify(

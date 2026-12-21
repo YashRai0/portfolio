@@ -8,35 +8,27 @@ import CertificateViewer from '../components/CertificateViewer';
 
 import { getBreadcrumbSchema } from '../lib/structured-data';
 
+const EXP_TITLE = 'Experience, NETCAMP Training & BCA Education | Yash Rai';
+const EXP_DESCRIPTION =
+  'Yash Rai timeline: BCA in Computer Applications at UIM Prayagraj, NETCAMP industrial training & internship, Anthropic Claude 101, and full-stack AI projects.';
+
 export const Route = createFileRoute('/experience')({
   head: () => ({
     meta: [
-      { title: 'Experience & Education | Yash Rai' },
-      {
-        name: 'description',
-        content:
-          'Development journey, technical training, academic background in Computer Applications, and certifications achieved by Yash Rai.',
-      },
+      { title: EXP_TITLE },
+      { name: 'description', content: EXP_DESCRIPTION },
       { name: 'robots', content: 'index, follow' },
       // Open Graph
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: `${SITE_CONFIG.url}/experience` },
-      { property: 'og:title', content: 'Experience & Education | Yash Rai' },
-      {
-        property: 'og:description',
-        content:
-          'Development journey, technical training, academic background in Computer Applications, and certifications achieved by Yash Rai.',
-      },
+      { property: 'og:title', content: EXP_TITLE },
+      { property: 'og:description', content: EXP_DESCRIPTION },
       { property: 'og:image', content: `${SITE_CONFIG.url}/og-image.png` },
       { property: 'og:site_name', content: `${SITE_CONFIG.name} Portfolio` },
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'Experience & Education | Yash Rai' },
-      {
-        name: 'twitter:description',
-        content:
-          'Development journey, technical training, academic background in Computer Applications, and certifications achieved by Yash Rai.',
-      },
+      { name: 'twitter:title', content: EXP_TITLE },
+      { name: 'twitter:description', content: EXP_DESCRIPTION },
       { name: 'twitter:image', content: `${SITE_CONFIG.url}/og-image.png` },
     ],
     links: [
@@ -79,6 +71,7 @@ export function ExperiencePage() {
 
         {/* Timeline Section */}
         <div className="max-w-3xl mb-20">
+          <h2 className="sr-only">Career &amp; Academic Timeline</h2>
           <div className="timeline-editorial">
             {timeline.map((item) => (
               <div key={item.id} className="timeline-entry">

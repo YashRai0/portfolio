@@ -3,43 +3,54 @@ import { SITE_CONFIG } from '../lib/siteConfig';
 import { ArrowLeft, ArrowRight, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
 
-import { getBreadcrumbSchema } from '../lib/structured-data';
+import { getBreadcrumbSchema, getSoftwareApplicationSchema } from '../lib/structured-data';
+
+const RESUMEAI4U_TITLE = 'ResumeAI4u — AI Resume & ATS Optimizer | Yash Rai';
+const RESUMEAI4U_DESCRIPTION =
+  'Case study of ResumeAI4u: an AI resume and ATS compatibility analyzer built by Yash Rai with React, Node.js, and Groq API for keyword gaps and bullet rewrites.';
 
 export const Route = createFileRoute('/work/resumeai4u')({
   head: () => ({
     meta: [
-      { title: 'ResumeAI4u | AI Resume Optimizer Case Study' },
-      {
-        name: 'description',
-        content:
-          'Case study of ResumeAI4u: an AI-driven resume ATS analyzer providing keyword gap analysis, structured scoring, and actionable resume optimization.',
-      },
+      { title: RESUMEAI4U_TITLE },
+      { name: 'description', content: RESUMEAI4U_DESCRIPTION },
       { name: 'robots', content: 'index, follow' },
       // Open Graph
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: `${SITE_CONFIG.url}/work/resumeai4u` },
-      { property: 'og:title', content: 'ResumeAI4u | AI Resume Optimizer Case Study' },
-      {
-        property: 'og:description',
-        content:
-          'Case study of ResumeAI4u: an AI-driven resume ATS analyzer providing keyword gap analysis, structured scoring, and actionable resume optimization.',
-      },
+      { property: 'og:title', content: RESUMEAI4U_TITLE },
+      { property: 'og:description', content: RESUMEAI4U_DESCRIPTION },
       { property: 'og:image', content: `${SITE_CONFIG.url}/og-image.png` },
       { property: 'og:site_name', content: `${SITE_CONFIG.name} Portfolio` },
       // Twitter Card
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'ResumeAI4u | AI Resume Optimizer Case Study' },
-      {
-        name: 'twitter:description',
-        content:
-          'Case study of ResumeAI4u: an AI-driven resume ATS analyzer providing keyword gap analysis, structured scoring, and actionable resume optimization.',
-      },
+      { name: 'twitter:title', content: RESUMEAI4U_TITLE },
+      { name: 'twitter:description', content: RESUMEAI4U_DESCRIPTION },
       { name: 'twitter:image', content: `${SITE_CONFIG.url}/og-image.png` },
     ],
     links: [
       { rel: 'canonical', href: `${SITE_CONFIG.url}/work/resumeai4u` },
     ],
     scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify(
+          getSoftwareApplicationSchema({
+            name: 'ResumeAI4u',
+            url: `${SITE_CONFIG.url}/work/resumeai4u`,
+            applicationUrl: 'https://resumeai4u.vercel.app/',
+            codeRepository: 'https://github.com/YashRai0/resume-optimizer',
+            description: RESUMEAI4U_DESCRIPTION,
+            category: 'BusinessApplication',
+            featureList: [
+              'ATS compatibility score calculation (0–100)',
+              'Job description keyword gap identification',
+              'Action-oriented bullet point rewrites',
+              'Resume formatting and readability audit',
+            ],
+          })
+        ),
+      },
       {
         type: 'application/ld+json',
         children: JSON.stringify(
@@ -281,8 +292,8 @@ export function ResumeAI4uCaseStudy() {
 
           {/* Navigation to next project */}
           <div className="pt-10 border-t flex flex-col sm:flex-row items-center justify-between gap-4" style={{ borderColor: 'var(--border)' }}>
-            <Link to="/work/2ambuddy" className="btn btn-secondary">
-              <ArrowLeft size={16} /> Previous: 2ambuddy
+            <Link to="/work/prepnexia" className="btn btn-secondary">
+              <ArrowLeft size={16} /> Previous: Prepnexia (2ambuddy)
             </Link>
             <Link to="/work" className="btn btn-primary">
               All Selected Work <ArrowRight size={16} />
