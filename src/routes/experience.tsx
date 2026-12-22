@@ -6,8 +6,6 @@ import { credentials, GALLERY_FILTERS, filterCredentials, type Credential, type 
 import CertificateCard from '../components/CertificateCard';
 import CertificateViewer from '../components/CertificateViewer';
 
-import { getBreadcrumbSchema } from '../lib/structured-data';
-
 const EXP_TITLE = 'Experience, NETCAMP Training & BCA Education | Yash Rai';
 const EXP_DESCRIPTION =
   'Yash Rai timeline: BCA in Computer Applications at UIM Prayagraj, NETCAMP industrial training & internship, Anthropic Claude 101, and full-stack AI projects.';
@@ -33,17 +31,6 @@ export const Route = createFileRoute('/experience')({
     ],
     links: [
       { rel: 'canonical', href: `${SITE_CONFIG.url}/experience` },
-    ],
-    scripts: [
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify(
-          getBreadcrumbSchema([
-            { name: 'Home', url: SITE_CONFIG.url },
-            { name: 'Experience', url: `${SITE_CONFIG.url}/experience` },
-          ])
-        ),
-      },
     ],
   }),
   component: ExperiencePage,

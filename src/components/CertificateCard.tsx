@@ -34,6 +34,8 @@ export default function CertificateCard({ credential, onViewCertificate }: Certi
           <img
             src={credential.image}
             alt={`Preview of ${credential.title}`}
+            width={480}
+            height={330}
             loading="lazy"
             className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-103"
           />

@@ -129,7 +129,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/work/resumeai4u" className="inline-flex items-center gap-1">
-                  ResumeAI4u
+                  ResumeAI4U
                 </Link>
               </li>
               <li>
@@ -149,7 +149,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1"
                 >
-                  Live ResumeAI4u <ArrowUpRight size={13} />
+                  Live ResumeAI4U <ArrowUpRight size={13} />
                 </a>
               </li>
             </ul>

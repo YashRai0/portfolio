@@ -3,11 +3,11 @@ import { SITE_CONFIG } from '../lib/siteConfig';
 import { projects } from '../lib/projects';
 import ProjectCard from '../components/ProjectCard';
 
-import { getBreadcrumbSchema, getCollectionPageSchema } from '../lib/structured-data';
+import { getCollectionPageGraphSchema } from '../lib/structured-data';
 
-const WORK_TITLE = 'Projects — Prepnexia & ResumeAI4u | Yash Rai';
+const WORK_TITLE = 'Projects — Prepnexia & ResumeAI4U | Yash Rai';
 const WORK_DESCRIPTION =
-  'Full-stack software projects and AI case studies built by Yash Rai using React, Node.js, MongoDB, and Groq API: Prepnexia (2ambuddy) and ResumeAI4u.';
+  'Full-stack software projects and AI case studies built by Yash Rai using React, Node.js, MongoDB, and Groq API: Prepnexia (2ambuddy) and ResumeAI4U.';
 
 export const Route = createFileRoute('/work/')({
   head: () => ({
@@ -35,22 +35,13 @@ export const Route = createFileRoute('/work/')({
       {
         type: 'application/ld+json',
         children: JSON.stringify(
-          getCollectionPageSchema(
+          getCollectionPageGraphSchema(
             projects.map((p) => ({
               name: p.title,
               url: `${SITE_CONFIG.url}${p.caseStudyUrl}`,
               description: p.description,
             }))
           )
-        ),
-      },
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify(
-          getBreadcrumbSchema([
-            { name: 'Home', url: SITE_CONFIG.url },
-            { name: 'Work', url: `${SITE_CONFIG.url}/work` },
-          ])
         ),
       },
     ],

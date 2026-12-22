@@ -4,7 +4,6 @@ import { SITE_CONFIG } from '../lib/siteConfig';
 import { submitContactForm, type ContactFormData } from '../lib/contact';
 import { Mail, MapPin, Calendar, Send, CheckCircle2, AlertCircle, Loader2, ArrowUpRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, XIcon, InstagramIcon, WhatsAppIcon } from '../components/SocialIcons';
-import { getBreadcrumbSchema } from '../lib/structured-data';
 
 const CONTACT_TITLE = 'Contact Yash Rai | Hire for Full-Stack & AI Projects';
 const CONTACT_DESCRIPTION =
@@ -31,17 +30,6 @@ export const Route = createFileRoute('/contact')({
     ],
     links: [
       { rel: 'canonical', href: `${SITE_CONFIG.url}/contact` },
-    ],
-    scripts: [
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify(
-          getBreadcrumbSchema([
-            { name: 'Home', url: SITE_CONFIG.url },
-            { name: 'Contact', url: `${SITE_CONFIG.url}/contact` },
-          ])
-        ),
-      },
     ],
   }),
   component: ContactPage,
