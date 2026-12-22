@@ -3,7 +3,7 @@ import { SITE_CONFIG } from '../lib/siteConfig';
 import { ArrowLeft, ArrowRight, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
 
-import { getBreadcrumbSchema } from '../lib/structured-data';
+import { getBreadcrumbNode } from '../lib/structured-data';
 
 export const Route = createFileRoute('/work/2ambuddy')({
   head: () => ({
@@ -42,13 +42,16 @@ export const Route = createFileRoute('/work/2ambuddy')({
     scripts: [
       {
         type: 'application/ld+json',
-        children: JSON.stringify(
-          getBreadcrumbSchema([
-            { name: 'Home', url: SITE_CONFIG.url },
-            { name: 'Work', url: `${SITE_CONFIG.url}/work` },
-            { name: 'Prepnexia (2ambuddy)', url: `${SITE_CONFIG.url}/work/prepnexia` },
-          ])
-        ),
+        children: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            getBreadcrumbNode([
+              { name: 'Home', url: SITE_CONFIG.url },
+              { name: 'Work', url: `${SITE_CONFIG.url}/work` },
+              { name: 'Prepnexia (2ambuddy)', url: `${SITE_CONFIG.url}/work/prepnexia` },
+            ]),
+          ],
+        }),
       },
     ],
   }),
@@ -272,7 +275,7 @@ export function TwoAmBuddyCaseStudy() {
               <ArrowLeft size={16} /> All Projects
             </Link>
             <Link to="/work/resumeai4u" className="btn btn-primary">
-              Next Case Study: ResumeAI4u <ArrowRight size={16} />
+              Next Case Study: ResumeAI4U <ArrowRight size={16} />
             </Link>
           </div>
         </div>

@@ -13,8 +13,6 @@ import {
   Terminal,
 } from 'lucide-react';
 
-import { getBreadcrumbSchema } from '../lib/structured-data';
-
 const SKILLS_TITLE = 'Technical Skills — Python, React, Node.js & AI | Yash Rai';
 const SKILLS_DESCRIPTION =
   'Verified technical skills of Yash Rai: Python, C, C++, Java, PHP, React, TypeScript, Node.js, RAG AI pipelines, data analysis, and CS fundamentals.';
@@ -40,17 +38,6 @@ export const Route = createFileRoute('/skills')({
     ],
     links: [
       { rel: 'canonical', href: `${SITE_CONFIG.url}/skills` },
-    ],
-    scripts: [
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify(
-          getBreadcrumbSchema([
-            { name: 'Home', url: SITE_CONFIG.url },
-            { name: 'Skills', url: `${SITE_CONFIG.url}/skills` },
-          ])
-        ),
-      },
     ],
   }),
   component: SkillsPage,
@@ -147,7 +134,7 @@ export function SkillsPage() {
       description: 'Connecting third-party services and managing asynchronous events',
       skills: [
         { name: 'External AI APIs', context: 'Groq, Anthropic, Gemini client integration and rate handling', status: 'Production' },
-        { name: 'Payment Gateway Integration', context: 'Razorpay checkout flow and webhook handling in ResumeAI4u', status: 'Production' },
+        { name: 'Payment Gateway Integration', context: 'Razorpay checkout flow and webhook handling in ResumeAI4U', status: 'Production' },
         { name: 'JSON Data Exchange', context: 'Serialization, schema validation with Zod, and typed responses', status: 'Production' },
       ],
     },

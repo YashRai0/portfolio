@@ -3,11 +3,11 @@ import { SITE_CONFIG } from '../lib/siteConfig';
 import { ArrowLeft, ArrowRight, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
 
-import { getBreadcrumbSchema, getSoftwareApplicationSchema } from '../lib/structured-data';
+import { getCaseStudyGraphSchema } from '../lib/structured-data';
 
-const RESUMEAI4U_TITLE = 'ResumeAI4u — AI Resume & ATS Optimizer | Yash Rai';
+const RESUMEAI4U_TITLE = 'ResumeAI4U — AI Resume & ATS Optimizer | Yash Rai';
 const RESUMEAI4U_DESCRIPTION =
-  'Case study of ResumeAI4u: an AI resume and ATS compatibility analyzer built by Yash Rai with React, Node.js, and Groq API for keyword gaps and bullet rewrites.';
+  'Case study of ResumeAI4U: an AI resume and ATS compatibility analyzer built by Yash Rai with React, Node.js, and Groq API for keyword gaps and bullet rewrites.';
 
 export const Route = createFileRoute('/work/resumeai4u')({
   head: () => ({
@@ -35,30 +35,27 @@ export const Route = createFileRoute('/work/resumeai4u')({
       {
         type: 'application/ld+json',
         children: JSON.stringify(
-          getSoftwareApplicationSchema({
-            name: 'ResumeAI4u',
-            url: `${SITE_CONFIG.url}/work/resumeai4u`,
-            applicationUrl: 'https://resumeai4u.vercel.app/',
-            codeRepository: 'https://github.com/YashRai0/resume-optimizer',
-            description: RESUMEAI4U_DESCRIPTION,
-            category: 'BusinessApplication',
-            featureList: [
-              'ATS compatibility score calculation (0–100)',
-              'Job description keyword gap identification',
-              'Action-oriented bullet point rewrites',
-              'Resume formatting and readability audit',
-            ],
-          })
-        ),
-      },
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify(
-          getBreadcrumbSchema([
-            { name: 'Home', url: SITE_CONFIG.url },
-            { name: 'Work', url: `${SITE_CONFIG.url}/work` },
-            { name: 'ResumeAI4u', url: `${SITE_CONFIG.url}/work/resumeai4u` },
-          ])
+          getCaseStudyGraphSchema(
+            {
+              name: 'ResumeAI4U',
+              url: `${SITE_CONFIG.url}/work/resumeai4u`,
+              applicationUrl: 'https://resumeai4u.vercel.app/',
+              codeRepository: 'https://github.com/YashRai0/resume-optimizer',
+              description: RESUMEAI4U_DESCRIPTION,
+              category: 'BusinessApplication',
+              featureList: [
+                'ATS compatibility score calculation (0–100)',
+                'Job description keyword gap identification',
+                'Action-oriented bullet point rewrites',
+                'Resume formatting and readability audit',
+              ],
+            },
+            [
+              { name: 'Home', url: SITE_CONFIG.url },
+              { name: 'Work', url: `${SITE_CONFIG.url}/work` },
+              { name: 'ResumeAI4U', url: `${SITE_CONFIG.url}/work/resumeai4u` },
+            ]
+          )
         ),
       },
     ],
@@ -77,7 +74,7 @@ export function ResumeAI4uCaseStudy() {
             <li>/</li>
             <li><Link to="/work" className="hover:text-[var(--accent)]">Work</Link></li>
             <li>/</li>
-            <li className="text-[var(--text-primary)] font-semibold">ResumeAI4u</li>
+            <li className="text-[var(--text-primary)] font-semibold">ResumeAI4U</li>
           </ol>
         </nav>
 
@@ -85,7 +82,7 @@ export function ResumeAI4uCaseStudy() {
         <header className="case-study-hero">
           <span className="section-label">RESUME OPTIMIZATION</span>
           <h1 className="section-title text-4xl sm:text-5xl lg:text-6xl font-black mb-4">
-            ResumeAI4u
+            ResumeAI4U
           </h1>
           <p className="section-subtitle text-lg sm:text-xl max-w-3xl mb-6">
             A deployed web application that analyzes resumes against target job descriptions, identifies critical keyword gaps, computes ATS compatibility scores, and provides actionable bullet-point rewrites.
@@ -125,7 +122,7 @@ export function ResumeAI4uCaseStudy() {
         <div className="case-study-preview">
           <img
             src="/screenshots/resumeai4u.svg"
-            alt="ResumeAI4u ATS Analysis Dashboard"
+            alt="ResumeAI4U ATS Analysis Dashboard"
             width="1200"
             height="675"
             className="w-full h-auto block"
@@ -155,7 +152,7 @@ export function ResumeAI4uCaseStudy() {
           <section>
             <h2>2. Solution &amp; Implemented Features</h2>
             <p>
-              ResumeAI4u provides an end-to-end resume evaluation workflow where candidates input their existing resume text alongside a target job description:
+              ResumeAI4U provides an end-to-end resume evaluation workflow where candidates input their existing resume text alongside a target job description:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
               <div className="p-5 rounded-xl border bg-[var(--bg-card)]" style={{ borderColor: 'var(--border)' }}>

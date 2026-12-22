@@ -2,11 +2,11 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { SITE_CONFIG } from '../lib/siteConfig';
 import { ArrowRight, GraduationCap, Code2, Sparkles, Compass } from 'lucide-react';
 
-import { getBreadcrumbSchema, getProfilePageSchema } from '../lib/structured-data';
+import { getProfilePageGraphSchema } from '../lib/structured-data';
 
 const ABOUT_TITLE = 'About Yash Rai | Full-Stack Developer & BCA Student';
 const ABOUT_DESCRIPTION =
-  'About Yash Rai — BCA student at United Institute of Management, Prayagraj, building React, Node.js, Python, and RAG AI apps like Prepnexia and ResumeAI4u.';
+  'About Yash Rai — BCA student at United Institute of Management, Prayagraj, building React, Node.js, Python, and RAG AI apps like Prepnexia and ResumeAI4U.';
 
 export const Route = createFileRoute('/about')({
   head: () => ({
@@ -33,16 +33,7 @@ export const Route = createFileRoute('/about')({
     scripts: [
       {
         type: 'application/ld+json',
-        children: JSON.stringify(getProfilePageSchema()),
-      },
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify(
-          getBreadcrumbSchema([
-            { name: 'Home', url: SITE_CONFIG.url },
-            { name: 'About', url: `${SITE_CONFIG.url}/about` },
-          ])
-        ),
+        children: JSON.stringify(getProfilePageGraphSchema()),
       },
     ],
   }),
@@ -86,7 +77,7 @@ export function AboutPage() {
               I leverage modern AI tools to accelerate development workflows, prototype rapidly, and solve edge cases. However, I believe true software quality rests on understanding core computing fundamentals — data structures, database isolation, networking, and system design.
             </p>
             <p>
-              Whether engineering an ATS compatibility analyzer like <Link to="/work/resumeai4u" className="text-[var(--text-primary)] font-medium underline decoration-[var(--accent)]/60 hover:text-[var(--accent)]">ResumeAI4u</Link> or an intelligent PDF study assistant like <Link to="/work/prepnexia" className="text-[var(--text-primary)] font-medium underline decoration-[var(--accent)]/60 hover:text-[var(--accent)]">Prepnexia (2ambuddy)</Link>, my focus is always on usability, reliability, and <Link to="/skills" className="text-[var(--text-primary)] font-medium underline decoration-[var(--accent)]/60 hover:text-[var(--accent)]">clean full-stack engineering</Link>.
+              Whether engineering an ATS compatibility analyzer like <Link to="/work/resumeai4u" className="text-[var(--text-primary)] font-medium underline decoration-[var(--accent)]/60 hover:text-[var(--accent)]">ResumeAI4U</Link> or an intelligent PDF study assistant like <Link to="/work/prepnexia" className="text-[var(--text-primary)] font-medium underline decoration-[var(--accent)]/60 hover:text-[var(--accent)]">Prepnexia (2ambuddy)</Link>, my focus is always on usability, reliability, and <Link to="/skills" className="text-[var(--text-primary)] font-medium underline decoration-[var(--accent)]/60 hover:text-[var(--accent)]">clean full-stack engineering</Link>.
             </p>
           </div>
         </div>

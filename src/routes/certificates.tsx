@@ -4,7 +4,6 @@ import { SITE_CONFIG } from '../lib/siteConfig';
 import { credentials, GALLERY_FILTERS, filterCredentials, type Credential, type GalleryFilter } from '../lib/credentials';
 import CertificateCard from '../components/CertificateCard';
 import CertificateViewer from '../components/CertificateViewer';
-import { getBreadcrumbSchema } from '../lib/structured-data';
 
 const CERTS_TITLE = 'Certificates — Anthropic Claude 101 & NETCAMP | Yash Rai';
 const CERTS_DESCRIPTION =
@@ -31,17 +30,6 @@ export const Route = createFileRoute('/certificates')({
     ],
     links: [
       { rel: 'canonical', href: `${SITE_CONFIG.url}/certificates` },
-    ],
-    scripts: [
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify(
-          getBreadcrumbSchema([
-            { name: 'Home', url: SITE_CONFIG.url },
-            { name: 'Certificates', url: `${SITE_CONFIG.url}/certificates` },
-          ])
-        ),
-      },
     ],
   }),
   component: CertificatesPage,

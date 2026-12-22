@@ -81,6 +81,8 @@ export default function CertificateViewer({ credential, onClose }: Props) {
             <img
               src={credential.image}
               alt={`Certificate: ${credential.title}`}
+              width={1200}
+              height={850}
               loading="lazy"
               onError={() => setImageError(true)}
               className="max-h-[58vh] w-auto max-w-full object-contain rounded shadow-xs block"

@@ -1,0 +1,23 @@
+# Yash Rai — Software Developer Portfolio
+
+> Yash Rai is a Bachelor of Computer Applications (BCA) student at United Institute of Management (FUGS), Prayagraj, India, building full-stack web applications and AI-powered tools with React, TypeScript, Node.js, Python, and Retrieval-Augmented Generation (RAG) pipelines.
+
+## Canonical Profiles & Contact
+- Portfolio: https://www.yashrai.cv/
+- Email: contact@yashrai.cv
+- GitHub: https://github.com/YashRai0
+- LinkedIn: https://www.linkedin.com/in/yash-rai-1a218433b
+- X: https://x.com/yashrai4u
+
+## Core Pages
+- [Home](https://www.yashrai.cv/): Overview of Yash Rai, featured projects, core engineering stack, and FAQs.
+- [About](https://www.yashrai.cv/about): Academic background (BCA 2024-2027, UIM Prayagraj), engineering philosophy, and internship availability.
+- [Skills](https://www.yashrai.cv/skills): Verified technical skills across Python, C, C++, Java, PHP, React, TypeScript, Node.js, Express, MongoDB, PostgreSQL, RAG pipelines, and Data Analysis.
+- [Work](https://www.yashrai.cv/work): Selected production projects and architecture case studies.
+- [Experience](https://www.yashrai.cv/experience): Development progression, NETCAMP training and summer internship, and UIM coursework.
+- [Certificates](https://www.yashrai.cv/certificates): Verifiable credentials including Anthropic Claude 101 and NETCAMP certificates.
+- [Contact](https://www.yashrai.cv/contact): Project enquiries and internship contact form.
+
+## Featured Projects
+- [Prepnexia (2ambuddy)](https://www.yashrai.cv/work/prepnexia): RAG-powered AI study assistant (live at https://2ambuddy.vercel.app) converting uploaded study PDFs into grounded Q&A, chapter summaries, flashcards, and quizzes using React, Node.js, MongoDB, and Groq API.
+- [ResumeAI4U](https://www.yashrai.cv/work/resumeai4u): AI resume and ATS compatibility analyzer (live at https://resumeai4u.vercel.app/) built with React, Node.js, and Groq API for keyword gap analysis and bullet rewrites.

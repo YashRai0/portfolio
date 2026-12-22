@@ -1,41 +1,27 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import type { FaqEntry } from "../lib/structured-data";
 
-interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-const faqs: FAQItem[] = [
+export const portfolioFaqs: FaqEntry[] = [
   {
-    question: "What does Yash specialize in?",
+    question: "Who is Yash Rai and what does he specialize in?",
     answer:
-      "Full-stack web development and AI-assisted application development, with a focus on building practical software using modern frontend (React, TypeScript), backend (Node.js, Express, REST APIs), and AI integration (Groq, Claude, Gemini).",
+      "Yash Rai is a BCA student at United Institute of Management (FUGS) in Prayagraj, India, specializing in full-stack web development (React, TypeScript, Node.js, Express, MongoDB, PostgreSQL), Python programming, and AI-powered applications using RAG pipelines and LLM APIs.",
+  },
+  {
+    question: "What is Prepnexia (2ambuddy)?",
+    answer:
+      "Prepnexia (2ambuddy) is a live AI study assistant built by Yash Rai using React, Node.js, MongoDB, and the Groq API. Users upload PDF study material and receive document-grounded question answering, chapter summaries, smart flashcards, and practice quizzes via a Retrieval-Augmented Generation (RAG) pipeline.",
   },
   {
     question: "What is ResumeAI4U?",
     answer:
-      "An AI-assisted resume optimization platform designed to help users analyze and improve their resumes. Users paste their resume and target job description to get ATS compatibility analysis, keyword gap identification, and line-by-line improvement suggestions.",
+      "ResumeAI4U is a deployed AI resume optimization web app built by Yash Rai with React, Node.js, and Groq API inference. It compares a resume against a target job description to compute ATS compatibility scores, surface keyword gaps, and suggest bullet-point improvements.",
   },
   {
-    question: "What is 2ambuddy (AI Study Assistant)?",
+    question: "Is Yash Rai available for software engineering internships or projects?",
     answer:
-      "An AI-powered study assistant that lets users upload learning material (PDFs) and generate grounded study assistance through document-grounded question answering, summaries, flashcards, and quizzes built on a RAG pipeline with vector search.",
-  },
-  {
-    question: "What technologies does Yash use?",
-    answer:
-      "Frontend: React, JavaScript, TypeScript, Tailwind CSS, HTML5/CSS3. Backend: Node.js, Express.js, MongoDB, REST APIs. AI: Groq API, Claude API, Gemini API, RAG workflows, prompt engineering. Tools: Git/GitHub, Vercel, VS Code. Fundamentals: OS, DBMS, Networking, DSA.",
-  },
-  {
-    question: "Is Yash available for internships?",
-    answer:
-      "Yes. Yash is actively seeking Software Engineering, Full-Stack Development, and AI-assisted engineering internships (remote or onsite) with fast onboarding and immediate contribution.",
-  },
-  {
-    question: "What is Yash's educational background?",
-    answer:
-      "Bachelor of Computer Applications (BCA) at United Institute of Management (FUGS), Prayagraj (2024–2027, currently in 5th semester), studying OS, DBMS, algorithms, and software engineering.",
+      "Yes. Yash Rai is open to Software Engineering and Full-Stack Development internships as well as practical web and AI application projects. Reach him directly at contact@yashrai.cv or via the Let's Talk contact form.",
   },
 ];
 
@@ -47,45 +33,46 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="py-24 px-6 md:px-16">
-      <p className="section-label reveal">// FAQ</p>
-      <h2 className="section-title reveal">
-        Frequently asked <span className="accent">questions</span>
-      </h2>
-      <p
-        className="reveal"
-        style={{
-          color: "var(--text-body)",
-          marginBottom: "2.5rem",
-          maxWidth: "640px",
-        }}
-      >
-        Direct answers to common questions about specialization, projects, tech
-        stack, and internship availability.
-      </p>
+    <section id="faq" className="py-12 md:py-16 border-t" style={{ borderColor: "var(--border)" }}>
+      <div className="max-w-3xl mb-8">
+        <span className="section-label">FAQ</span>
+        <h2 className="section-title text-3xl sm:text-4xl mb-3">
+          Frequently asked <span className="highlight">questions</span>
+        </h2>
+        <p className="text-sm sm:text-base text-[var(--text-secondary)] m-0">
+          Direct answers about Yash Rai's background, Prepnexia, ResumeAI4U, technical stack, and internship availability.
+        </p>
+      </div>
 
-      <div className="faq-list reveal">
-        {faqs.map((faq, index) => {
+      <div className="space-y-3 max-w-3xl">
+        {portfolioFaqs.map((faq, index) => {
           const isOpen = openIndex === index;
           return (
             <div
               key={faq.question}
-              className={`faq-item ${isOpen ? "open" : ""}`}
+              className="rounded-xl border transition-colors"
+              style={{
+                background: "var(--bg-card)",
+                borderColor: isOpen ? "var(--accent)" : "var(--border)",
+              }}
             >
               <button
-                className="faq-question"
+                type="button"
+                className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-sm sm:text-base text-[var(--text-primary)] cursor-pointer"
                 onClick={() => toggle(index)}
                 aria-expanded={isOpen}
               >
                 <span>{faq.question}</span>
                 <ChevronDown
                   size={18}
-                  className={`faq-icon ${isOpen ? "rotated" : ""}`}
+                  className={`shrink-0 text-[var(--text-muted)] transition-transform duration-200 ${
+                    isOpen ? "rotate-180 text-[var(--accent)]" : ""
+                  }`}
                 />
               </button>
               {isOpen && (
-                <div className="faq-answer">
-                  <p>{faq.answer}</p>
+                <div className="px-5 pb-4 text-sm text-[var(--text-secondary)] leading-relaxed">
+                  <p className="m-0">{faq.answer}</p>
                 </div>
               )}
             </div>

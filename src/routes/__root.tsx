@@ -3,7 +3,7 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 import ChatWidget from "../components/ChatWidget";
 import appCss from "../styles.css?url";
-import { getPersonSchema, getWebSiteSchema } from "../lib/structured-data";
+import { getGlobalGraphSchema } from "../lib/structured-data";
 import { SITE_CONFIG } from "../lib/siteConfig";
 
 export const Route = createRootRoute({
@@ -17,7 +17,7 @@ export const Route = createRootRoute({
       {
         name: "keywords",
         content:
-          "Yash Rai, portfolio, BCA student, full-stack developer, software developer, React developer, web developer, AI-assisted development, Prayagraj, United Institute of Management, 2ambuddy, ResumeAI4u",
+          "Yash Rai, portfolio, BCA student, full-stack developer, software developer, React developer, Python developer, Node.js developer, AI-assisted development, Prayagraj, United Institute of Management, Prepnexia, 2ambuddy, ResumeAI4U",
       },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#F7F6F2" },
@@ -30,6 +30,13 @@ export const Route = createRootRoute({
         property: "og:image",
         content: `${SITE_CONFIG.url}/og-image.png`,
       },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Yash Rai — Full-Stack Developer portfolio featuring Prepnexia and ResumeAI4U",
+      },
       { property: "og:site_name", content: `${SITE_CONFIG.name} Portfolio` },
       { property: "og:locale", content: "en_IN" },
       // Twitter Card
@@ -39,6 +46,10 @@ export const Route = createRootRoute({
       {
         name: "twitter:image",
         content: `${SITE_CONFIG.url}/og-image.png`,
+      },
+      {
+        name: "twitter:image:alt",
+        content: "Yash Rai — Full-Stack Developer portfolio featuring Prepnexia and ResumeAI4U",
       },
     ],
     links: [
@@ -52,6 +63,7 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "alternate icon", href: "/favicon.ico" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
     ],
     scripts: [
       // Theme initialization script to prevent FOUC
@@ -60,11 +72,7 @@ export const Route = createRootRoute({
       },
       {
         type: "application/ld+json",
-        children: JSON.stringify(getPersonSchema()),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(getWebSiteSchema()),
+        children: JSON.stringify(getGlobalGraphSchema()),
       },
     ],
   }),

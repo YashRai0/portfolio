@@ -36,7 +36,7 @@ export const projects: Project[] = [
   {
     id: "resumeai4u",
     slug: "resumeai4u",
-    title: "ResumeAI4u",
+    title: "ResumeAI4U",
     category: "RESUME OPTIMIZATION",
     subtitle: "AI ATS Match & Keyword Analyzer",
     description:

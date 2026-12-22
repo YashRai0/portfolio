@@ -1,13 +1,15 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import Hero from '../components/Hero';
 import ProjectCard from '../components/ProjectCard';
+import FAQ, { portfolioFaqs } from '../components/FAQ';
 import { projects } from '../lib/projects';
 import { SITE_CONFIG } from '../lib/siteConfig';
+import { getFaqGraphSchema } from '../lib/structured-data';
 import { ArrowRight, Code2, Cpu, GraduationCap } from 'lucide-react';
 
 const HOME_TITLE = 'Yash Rai | Full-Stack Developer — React, Node.js, Python & AI';
 const HOME_DESCRIPTION =
-  'Portfolio of Yash Rai, a BCA student and full-stack developer in Prayagraj building React, Node.js, Python, and RAG AI apps including Prepnexia and ResumeAI4u.';
+  'Portfolio of Yash Rai, a BCA student and full-stack developer in Prayagraj building React, Node.js, Python, and RAG AI apps including Prepnexia and ResumeAI4U.';
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -30,6 +32,12 @@ export const Route = createFileRoute('/')({
     ],
     links: [
       { rel: 'canonical', href: `${SITE_CONFIG.url}/` },
+    ],
+    scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify(getFaqGraphSchema(portfolioFaqs)),
+      },
     ],
   }),
   component: PortfolioHome,
@@ -148,6 +156,9 @@ export function PortfolioHome() {
             </div>
           </div>
         </section>
+
+        {/* 4. Machine-readable + User-visible FAQ */}
+        <FAQ />
       </div>
     </main>
   );

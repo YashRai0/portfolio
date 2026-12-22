@@ -1,8 +1,17 @@
 import { SITE_CONFIG } from "./siteConfig";
 
-export function getPersonSchema() {
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export function getPersonNode() {
   return {
-    "@context": "https://schema.org",
     "@type": "Person",
     "@id": `${SITE_CONFIG.url}/#person`,
     name: SITE_CONFIG.name,
@@ -47,9 +56,8 @@ export function getPersonSchema() {
   };
 }
 
-export function getWebSiteSchema() {
+export function getWebSiteNode() {
   return {
-    "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE_CONFIG.url}/#website`,
     name: `${SITE_CONFIG.name} Portfolio`,
@@ -62,74 +70,81 @@ export function getWebSiteSchema() {
   };
 }
 
-export function getProfilePageSchema() {
+export function getGlobalGraphSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    url: `${SITE_CONFIG.url}/about`,
-    name: `About ${SITE_CONFIG.name} | Full-Stack & AI Developer`,
-    mainEntity: {
-      "@id": `${SITE_CONFIG.url}/#person`,
-    },
+    "@graph": [getWebSiteNode(), getPersonNode()],
   };
 }
 
-export function getCollectionPageSchema(items: Array<{ name: string; url: string; description: string }>) {
+export function getFaqGraphSchema(faqs: FaqEntry[]) {
   return {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    url: `${SITE_CONFIG.url}/work`,
-    name: `Projects & Case Studies | ${SITE_CONFIG.name}`,
-    author: {
-      "@id": `${SITE_CONFIG.url}/#person`,
-    },
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: items.map((item, idx) => ({
-        "@type": "ListItem",
-        position: idx + 1,
-        url: item.url,
-        name: item.name,
-        description: item.description,
-      })),
-    },
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_CONFIG.url}/#faq`,
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
   };
 }
 
-export function getSoftwareApplicationSchema(app: {
-  name: string;
-  url: string;
-  applicationUrl: string;
-  codeRepository?: string;
-  description: string;
-  category: string;
-  featureList: string[];
-}) {
+export function getProfilePageGraphSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: app.name,
-    url: app.url,
-    sameAs: app.applicationUrl,
-    applicationCategory: app.category,
-    operatingSystem: "Web",
-    description: app.description,
-    featureList: app.featureList,
-    ...(app.codeRepository ? { isBasedOn: app.codeRepository } : {}),
-    author: {
-      "@id": `${SITE_CONFIG.url}/#person`,
-    },
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE_CONFIG.url}/about#profile`,
+        url: `${SITE_CONFIG.url}/about`,
+        name: `About ${SITE_CONFIG.name} | Full-Stack Developer & BCA Student`,
+        mainEntity: {
+          "@id": `${SITE_CONFIG.url}/#person`,
+        },
+      },
+    ],
   };
 }
 
-export interface BreadcrumbItem {
-  name: string;
-  url: string;
-}
-
-export function getBreadcrumbSchema(items: BreadcrumbItem[]) {
+export function getCollectionPageGraphSchema(
+  items: Array<{ name: string; url: string; description: string }>
+) {
   return {
     "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_CONFIG.url}/work#collection`,
+        url: `${SITE_CONFIG.url}/work`,
+        name: `Projects — Prepnexia & ResumeAI4U | ${SITE_CONFIG.name}`,
+        author: {
+          "@id": `${SITE_CONFIG.url}/#person`,
+        },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: items.map((item, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            url: item.url,
+            name: item.name,
+            description: item.description,
+          })),
+        },
+      },
+    ],
+  };
+}
+
+export function getBreadcrumbNode(items: BreadcrumbItem[]) {
+  return {
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
@@ -137,5 +152,40 @@ export function getBreadcrumbSchema(items: BreadcrumbItem[]) {
       name: item.name,
       item: item.url,
     })),
+  };
+}
+
+export function getCaseStudyGraphSchema(
+  app: {
+    name: string;
+    url: string;
+    applicationUrl: string;
+    codeRepository?: string;
+    description: string;
+    category: string;
+    featureList: string[];
+  },
+  breadcrumbs: BreadcrumbItem[]
+) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${app.url}#app`,
+        name: app.name,
+        url: app.url,
+        sameAs: app.applicationUrl,
+        applicationCategory: app.category,
+        operatingSystem: "Web",
+        description: app.description,
+        featureList: app.featureList,
+        ...(app.codeRepository ? { isBasedOn: app.codeRepository } : {}),
+        author: {
+          "@id": `${SITE_CONFIG.url}/#person`,
+        },
+      },
+      getBreadcrumbNode(breadcrumbs),
+    ],
   };
 }

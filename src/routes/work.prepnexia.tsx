@@ -2,7 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { SITE_CONFIG } from '../lib/siteConfig';
 import { ArrowLeft, ArrowRight, ExternalLink, CheckCircle2, AlertCircle } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
-import { getBreadcrumbSchema, getSoftwareApplicationSchema } from '../lib/structured-data';
+import { getCaseStudyGraphSchema } from '../lib/structured-data';
 
 const PREPNEXIA_TITLE = 'Prepnexia (2ambuddy) — RAG AI Study Assistant | Yash Rai';
 const PREPNEXIA_DESCRIPTION =
@@ -34,30 +34,27 @@ export const Route = createFileRoute('/work/prepnexia')({
       {
         type: 'application/ld+json',
         children: JSON.stringify(
-          getSoftwareApplicationSchema({
-            name: 'Prepnexia (2ambuddy)',
-            url: `${SITE_CONFIG.url}/work/prepnexia`,
-            applicationUrl: 'https://2ambuddy.vercel.app',
-            codeRepository: SITE_CONFIG.github,
-            description: PREPNEXIA_DESCRIPTION,
-            category: 'EducationalApplication',
-            featureList: [
-              'Document-grounded Q&A over uploaded PDFs',
-              'RAG vector chunking pipeline',
-              'Chapter summaries and smart flashcards',
-              'Practice quiz generation via Groq API',
-            ],
-          })
-        ),
-      },
-      {
-        type: 'application/ld+json',
-        children: JSON.stringify(
-          getBreadcrumbSchema([
-            { name: 'Home', url: SITE_CONFIG.url },
-            { name: 'Work', url: `${SITE_CONFIG.url}/work` },
-            { name: 'Prepnexia', url: `${SITE_CONFIG.url}/work/prepnexia` },
-          ])
+          getCaseStudyGraphSchema(
+            {
+              name: 'Prepnexia (2ambuddy)',
+              url: `${SITE_CONFIG.url}/work/prepnexia`,
+              applicationUrl: 'https://2ambuddy.vercel.app',
+              codeRepository: SITE_CONFIG.github,
+              description: PREPNEXIA_DESCRIPTION,
+              category: 'EducationalApplication',
+              featureList: [
+                'Document-grounded Q&A over uploaded PDFs',
+                'RAG vector chunking pipeline',
+                'Chapter summaries and smart flashcards',
+                'Practice quiz generation via Groq API',
+              ],
+            },
+            [
+              { name: 'Home', url: SITE_CONFIG.url },
+              { name: 'Work', url: `${SITE_CONFIG.url}/work` },
+              { name: 'Prepnexia', url: `${SITE_CONFIG.url}/work/prepnexia` },
+            ]
+          )
         ),
       },
     ],
@@ -252,7 +249,7 @@ export function PrepnexiaCaseStudy() {
               <ArrowLeft size={16} /> All Projects
             </Link>
             <Link to="/work/resumeai4u" className="btn btn-primary">
-              Next: ResumeAI4u Case Study <ArrowRight size={16} />
+              Next: ResumeAI4U Case Study <ArrowRight size={16} />
             </Link>
           </div>
         </div>
